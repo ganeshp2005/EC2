@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vercel/
+desktop.png
+mobile.png
+lab.png
+lab-mobile.png
+environment.png

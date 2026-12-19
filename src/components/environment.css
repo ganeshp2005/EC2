@@ -1,0 +1,61 @@
+body:has(.env[open]){overflow:hidden}
+.envButtons,.envActions,.palette,.envTop,.board form{display:flex;align-items:center;gap:9px}
+.envButtons{flex-wrap:wrap;justify-content:center}
+.envButtons button:first-child{color:#6038d9;padding:14px 18px}
+dialog.env{width:min(970px,96vw);max-height:94dvh;background:#f9faff;box-shadow:0 24px 110px #27205255}
+.envTop{justify-content:space-between}
+.envTop button{padding:8px}
+.envMeta{font-size:13px;color:#64708e;overflow-wrap:anywhere}
+.envMap{margin-top:16px;border-radius:20px 20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0 18px;background:radial-gradient(#a99bff33 1px, transparent 1px) 0 0/17px 17px,radial-gradient(ellipse at 50% 100%,#41368d,transparent 82%),#111638;color:white}
+.envNode{text-align:center;position:relative;font-size:14px;--light:#71dfff}
+.envNode:nth-child(2){--light:#4cecc6}
+.envNode:nth-child(3){--light:#c4a7ff}
+.envNode:nth-child(4){--light:#ffc674}
+.envNode.denied{--light:#ff839a}
+.envNode>div{margin:0 auto 14px;display:grid;place-items:center;width:58px;height:54px;border-radius:16px;border:1px solid var(--light);color:var(--light);background:linear-gradient(145deg,#444779,#151735);box-shadow:0 5px 0 #55558d,0 7px 16px #7a93ff4a;transition:.22s}
+.envNode.lit>div{transform:translateY(-4px);box-shadow:0 5px 0 #656799,0 0 26px var(--light)}
+.envNode small{display:block;color:var(--light);margin-top:4px}
+.cable{position:absolute;top:26px;left:calc(50% + 30px);width:calc(100% - 60px);height:3px;background:#575d96}
+.cable b{display:block;width:12px;height:12px;position:absolute;border-radius:50%;top:-5px;left:0;background:white;box-shadow:0 0 12px 4px cyan;animation:transit .44s linear both}
+.cable b.back{animation-direction:reverse}
+@keyframes transit{to{left:100%}}
+.envStatus{background:#eae7ff;padding:12px 18px;font-weight:700;color:#4b32a8;border-radius:0 0 16px 16px;font-size:14px}
+.envGrid{display:grid;grid-template-columns: .88fr 1.12fr;gap:14px;margin:14px 0}
+.envGrid fieldset{min-width:0;background:white;border-radius:18px;border:1px solid #e6e5f6;padding:18px}
+.env h3{font-size:16px;font-weight:800;margin-bottom:10px}
+.envActions+h3{margin-top:20px}
+.envGrid label{font-size:13px;margin:10px 0}
+.envGrid button,.envGrid input,.envGrid select{font-size:13px;padding:10px}
+.envGrid select,.board input{margin:0;min-width:0}
+.envActions button{flex:1;white-space:nowrap}
+.palette{margin:10px 0}
+.Indigo{--theme:#6544dc}
+.Ocean{--theme:#027e92}
+.Rose{--theme:#be3567}
+.palette button{flex:1;color:var(--theme);border-color:var(--theme);padding:6px}
+.palette button[aria-pressed=true],.board>strong{background:var(--theme);color:white}
+.miniBrowser{margin-top:12px;border:1px solid #e0e1f4;border-radius:13px;overflow:hidden;font-size:13px}
+.miniBrowser>div:first-child{background:#eef0fa;color:#616586;padding:9px 12px;font-size:12px}
+.envBlank{padding:48px 12px;text-align:center;overflow-wrap:anywhere;color:#535576}
+.board{max-height:245px;overflow:auto}
+.board>strong{display:block;padding:14px;overflow-wrap:anywhere}
+.board form,.board small{display:flex;padding:10px}
+.board .task{width:100%;border:none;border-radius:0;border-bottom:1px solid #efeeff;justify-content:flex-start;overflow-wrap:anywhere;text-align:left;color:var(--theme)}
+.envLog{background:#181d3c;color:#e1e6fa;font:12px/1.75 monospace;padding:14px;border-radius:14px;max-height:110px;overflow:auto;overflow-wrap:anywhere}
+.envLog strong{color:#66f3c6}
+.envStart{text-align:center;padding:38px 0}
+.envStart>*{margin:15px auto;justify-content:center}
+@media(max-width:1000px){.hero{flex-wrap:wrap;gap:14px}}
+@media(max-width:740px){
+.envGrid{grid-template-columns:1fr}
+.envButtons button:first-child,.envButtons button.primary{padding:10px 8px}
+dialog.env{padding:12px}
+.envNode{font-size:11px}
+.envNode>div{width:40px;height:39px;border-radius:10px}
+.cable{top:19px;left:calc(50% + 20px);width:calc(100% - 40px)}
+.envGrid fieldset{padding:12px}
+.envGrid button,.envGrid select{font-size:12px;padding:8px}
+.envStatus{font-size:12px;padding:8px}
+.envMap{padding:12px 0}
+.envTop h2{font-size:15px}
+}

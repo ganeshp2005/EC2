@@ -1,0 +1,65 @@
+body:has(.lab[open]){overflow:hidden}
+.lab{width:min(1020px,96vw);max-height:94dvh;background:radial-gradient(ellipse at 30% 15%,#292657,transparent 65%),#0e1027;color:white;border:1px solid #635992;padding:clamp(14px,3vw,32px);box-shadow:0 24px 120px #141043aa;color-scheme:dark}
+.lab::backdrop{background:#090b29b8;backdrop-filter:blur(9px)}
+.lab small{font-size:12px;color:#b9c2e3;display:block;line-height:1.6}
+.labHead,.labFoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.labHead{justify-content:space-between;margin-bottom:18px}
+.labHead small{color:#67e7eb;font-weight:800;letter-spacing:1.5px;font-size:10px}
+.labHead h2{font-size:clamp(18px,3vw,27px);margin-top:4px}
+.lab button{background:#ffffff0d;color:white;border:1px solid #ffffff30}
+.lab button:hover{background:#49418f}
+.labGrid{display:grid;grid-template-columns:1fr 280px;gap:16px}
+.topology,.tuning{border-radius:18px;border:1px solid #888af239;padding:20px}
+.topology{background:radial-gradient(#a295fb22 1px,transparent 1px) 0 0/16px 16px,radial-gradient(ellipse at center,#5e48c62b,transparent 67%),#0b0e25;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.source,.router{margin:0 auto;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:750}
+.source b,.tuning b,.lesson b{color:#65efde}
+.uplink{margin:6px auto 0;width:3px;height:38px;background:repeating-linear-gradient(#72efff 0 6px,#423781 6px 16px);animation:uplink .45s linear infinite}
+.router{padding:12px 22px;background:linear-gradient(120deg,#503dc2,#993ae4);border-radius:14px;border:1px solid #ae8cff;box-shadow:0 0 34px #9256ff55}
+.paths{width:100%;height:65px;overflow:visible}
+.stream{animation:stream linear infinite;filter:drop-shadow(0 0 4px cyan)}
+.racks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{--light:#70f6dc;font-size:14px;transition:.5s}
+.slot small:first-of-type{color:var(--light);font-weight:800}
+.stack{position:relative;width:min(74px,14vw);height:76px;margin:auto auto 12px;filter:drop-shadow(0 8px 9px #006fff52)}
+.stack>div{position:absolute;bottom:calc(var(--k)*19px);width:100%;height:24px;border:1px solid #a89df8;background:linear-gradient(110deg,#5348aa,#211c58);border-radius:5px;box-shadow:inset -7px 0 #17143788}
+.stack>div:before{content:'';position:absolute;bottom:100%;left:0;width:100%;height:14px;background:linear-gradient(40deg,#aba1ff,#5a49de);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.stack span{position:absolute;left:12%;width:36%;height:4px;background:var(--light);box-shadow:0 0 9px var(--light);top:9px;border-radius:4px}
+.stack span:after{content:'';position:absolute;width:5px;height:5px;left:180%;background:inherit;border-radius:50%;animation:blink .8s alternate infinite}
+.Idle .stack{opacity:.22;filter:grayscale(1)}
+.Idle{--light:#adb5d4}
+.Failed{--light:#ff748a}
+.Failed .stack{filter:drop-shadow(0 0 10px #ef3c69);transform:translateY(6px) rotate(-7deg)}
+.Starting{--light:#ffd479}
+.Starting .stack>div{animation:assemble .7s calc(var(--k)*.22s) both}
+.Online .stack{animation:hoverRack 3s ease-in-out infinite}
+.tuning{background:#ffffff06}
+.tuning input{accent-color:#a18aff;cursor:pointer;padding:0;margin:14px 0 0}
+.tuning button{width:100%;margin-top:10px}
+.tuning button[aria-pressed=true]{background:#1fe9c714;border-color:#2ee4cb69;color:#69f3da}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stats strong{font-size:20px}
+.lesson{background:#ad99ff14;border-radius:14px;padding:14px 18px;margin:16px 0;font-size:14px;line-height:1.6;min-height:94px}
+.labFoot small{margin-left:auto}
+@keyframes stream{to{stroke-dashoffset:-20}}
+@keyframes uplink{to{background-position:0 16px}}
+@keyframes blink{to{opacity:.3}}
+@keyframes assemble{from{opacity:0;transform:translateY(-55px) scale(.6)}}
+@keyframes hoverRack{50%{transform:translateY(-5px)}}
+.hero .primary{background:linear-gradient(115deg,#5444e9,#9140e9);padding:14px 21px;box-shadow:0 7px 23px #6f3ae936}
+@media(max-width:810px){
+.hero{align-items:start;flex-direction:column;gap:14px}
+.hero .primary{padding:10px 14px}
+.labGrid{grid-template-columns:1fr;gap:10px}
+.topology,.tuning{padding:12px}
+.uplink{height:18px}.paths{height:32px}.router{padding:6px 12px}
+.slot,.slot small{font-size:10px}
+.stack{height:62px;scale:.8;margin-bottom:2px}
+.tuning{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tuning .stats,.tuning>small{grid-column:1/-1}
+.stats{margin:6px 0;grid-template-columns:repeat(4,1fr);gap:6px}
+.stats strong{font-size:15px}.tuning small{font-size:10px}
+.tuning>div:nth-child(3){display:none}
+.tuning input,.tuning button{margin:0}
+.labFoot small{margin:0}.lesson{margin:10px 0;font-size:12px;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.lab *,.stack span:after{animation:none!important}}

@@ -1,0 +1,1 @@
+export default function Footer(){return <footer>CloudVerse is an educational Amazon EC2 simulator. Operations, instance information and metrics are simulated locally. No AWS resources are created and no charges occur.</footer>}
