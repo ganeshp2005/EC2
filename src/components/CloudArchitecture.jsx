@@ -20,10 +20,35 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  useEffect(()=>{reviewAt(null)},[active,load,recent])
  const canvas=useRef(),[big,expand]=useState(false)
  useEffect(()=>{
- const c=canvas.current.getContext('2d')
+ const element=canvas.current
+ const c=element.getContext('2d')
  if(job||load)canvas.current.parentElement.scrollIntoView({block:'center'})
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
  let frame,flow=0,last=performance.now(),start=last,previous=-1,timer
+ let visible=false,paused=true,scale=1
+ function schedule(now){
+  if(paused)return
+  if(now-last>=32)draw(now)
+  else frame=requestAnimationFrame(schedule)
+ }
+ function resume(){
+  const hidden=!visible||document.hidden||!!document.querySelector('dialog[open]')
+  if(hidden===paused)return
+  paused=hidden
+  cancelAnimationFrame(frame)
+  clearTimeout(timer)
+  if(!paused){
+   last=performance.now()
+   draw(last)
+  }
+ }
+ function resize(){
+  const width=Math.min(1520,Math.max(608,Math.round(element.clientWidth*Math.min(devicePixelRatio,1.5))))
+  if(element.width===width&&scale===width/760)return
+  scale=width/760
+  element.width=width
+  element.height=Math.round(400*scale)
+ }
  function draw(now){
  const t=reduce?0:now/1000,p=job?clamp((now-job.start)/(job.source?10500:duration)):0,op=job?.op
  const phase=job?p*steps.length:(Math.max(0,now-start)/3000)%steps.length
@@ -32,7 +57,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  const power=op==='Launch'?p:op==='Reboot'?clamp(Math.abs(p-.5)*3-.45):running?job?clamp(1-p*2):1:0
  flow+=reduce?0:(now-last)*power*(load?.0016:.00048)
  last=now
- c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,760,400)
+ c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,760,401)
  function paint(fill,stroke,w=1){
  if(fill){c.fillStyle=fill;c.fill()}
  if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
@@ -55,7 +80,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  for(let i=0;i<50;i++)dot(20+i*167%720,35+(i*71-t*8%320+320)%320,1.5+Math.sin(t+i),[violet,blue,pink,mint][i%4]+'66')
  function wire(points,color){
  path(points,null,color+'35',8);path(points,null,color+'85',2)
- c.save();c.globalAlpha=power;c.shadowColor=color;c.shadowBlur=14
+ c.save();c.globalAlpha=power
  c.setLineDash([5,9]);c.lineDashOffset=-flow*70;path(points,null,color,3);c.setLineDash([])
  for(let i=0;i<points.length-1;i++){
  let [x,y]=points[i],[a,b]=points[i+1],u=flow%1
@@ -76,7 +101,8 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  path([a,[x,y-h],f,b],top,'#ffffffac',1.6)
  }
  function platform(x,y,w,color){
- c.save();c.shadowColor=color+'70';c.shadowBlur=38;c.shadowOffsetY=24
+ c.save()
+ dot(x,y+24,w*.96,color+'1c',w*.44)
  slab(x,y+9,w,w*.44,10,color,color,'#464692')
  c.restore()
  slab(x,y+5,w,w*.44,7,'white',color,'#8581ef')
@@ -98,7 +124,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  }
  c.restore()
  c.save();c.translate(380,66+bob)
- c.shadowColor='#6854e54a';c.shadowBlur=30;c.shadowOffsetY=13
+ c.shadowColor='#6854e54a';c.shadowBlur=8;c.shadowOffsetY=6
  const cloud=new Path2D('M-62 36 C-110 35 -105 -25 -63 -23 C-53 -64 10 -68 24 -34 C45 -41 63 -28 65 -9 C103 -8 105 36 69 36 Z')
  c.translate(4,8);c.fillStyle='#a49aff';c.fill(cloud);c.shadowBlur=c.shadowOffsetY=0;c.translate(-4,-8)
  c.fillStyle=grad(-40,80,'white','#e8ecff');c.fill(cloud);c.strokeStyle='white';c.lineWidth=3;c.stroke(cloud)
@@ -131,7 +157,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  }
  c.save()
  c.globalAlpha=power
- c.shadowBlur=18;c.shadowColor=violet
+ c.shadowColor=violet
  for(let i=0;i<2;i++){
  const angle=flow*2+i*Math.PI
  c.beginPath();c.ellipse(380,237,134,64,0,angle,angle+2.2)
@@ -150,7 +176,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  slab(380,y,69,29,15,grad(y-30,60,'#a99aff',violet),'#4635ac','#272468')
  for(let j=0;j<5;j++){
  const x=321+j*6,b=y+11+j*2.5
- c.shadowColor='#34ffba';c.shadowBlur=power*10
+ if(power)dot(x,b,3.6,'#34ffba33')
  dot(x,b,2,power?'rgba(62,255,183,'+power*(.85+.15*Math.sin(t*5+j))+')':'#9085cd')
  }
  path([[392,y+31],[436,y+12]],null,'#8985ef',3)
@@ -158,7 +184,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  const offset=(flow+i*.16)%1
  path([[392,y+31],[392+44*offset,y+31-19*offset]],null,'#61f6ff',3)
  if(i===Math.max(from,to)-1){
- c.shadowColor='#a7ffff';c.shadowBlur=12
+ c.shadowColor='#a7ffff'
  for(let j=-2;j<=2;j++){
  path([[360+j*5,y-8+j*2],[370+j*5,y-12+j*2]],null,'#c8c3ff',2)
  path([[390+j*5,y+12+j*2],[400+j*5,y+8+j*2]],null,'#c8c3ff',2)
@@ -211,7 +237,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  const cycles=load?5:job&&!job.source?1:2
  const u=reduce?1:((phase-n)*cycles)%1
  c.save()
- c.shadowBlur=18;c.shadowColor=color
+ c.shadowColor=color
  if(route&&!reduce){
  const lengths=route.slice(1).map(([px,py],i)=>Math.hypot(px-route[i][0],py-route[i][1]))
  const total=lengths.reduce((sum,d)=>sum+d,0)
@@ -224,7 +250,7 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  const px=ax+(bx-ax)*distance/lengths[i],py=ay+(by-ay)*distance/lengths[i]
  c.globalAlpha=1-j/13
  dot(px,py,8-j*.55,color)
- if(!j)dot(px,py,4.5,'white')
+ if(!j){dot(px,py,14,color+'40');dot(px,py,4.5,'white')}
  }
  }
  const pulse=route?clamp((u-.72)/.28):u
@@ -233,11 +259,25 @@ export default function CloudArchitecture({vm:current,load,job:active,recent,met
  paint(color+'28',color,2)
  c.restore()
  if(job?.source&&p===1){reviewAt(null);return}
- if(!reduce)frame=requestAnimationFrame(draw)
- else timer=setTimeout(()=>draw(performance.now()),150)
+ if(!reduce)frame=requestAnimationFrame(schedule)
+ else timer=setTimeout(()=>draw(performance.now()),job?250:1000)
  }
- draw(last)
- return ()=>{cancelAnimationFrame(frame);clearTimeout(timer)}
+ const viewport=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()})
+ const dialogs=new MutationObserver(records=>{
+  if(records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(node=>node.nodeName==='DIALOG')))resume()
+ })
+ const sizing=new ResizeObserver(resize)
+ resize()
+ viewport.observe(element)
+ sizing.observe(element)
+ dialogs.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open'],childList:true})
+ document.addEventListener('visibilitychange',resume)
+ return ()=>{
+  paused=true
+  viewport.disconnect();dialogs.disconnect();sizing.disconnect()
+  document.removeEventListener('visibilitychange',resume)
+  cancelAnimationFrame(frame);clearTimeout(timer)
+ }
  },[vm,job,load,running])
  return <article className={'scene '+(big?'big':'')} onKeyDown={e=>e.key==='Escape'&&expand(false)}><h2><Layers/>Cloud architecture<button className="ml-auto" aria-label={big?'Collapse':'Expand'} onClick={()=>expand(!big)}>{big?<Minimize2/>:<Maximize2/>}</button></h2>
  <canvas width="1520" height="800" ref={canvas} aria-label="AWS network with EC2, web server, storage and monitoring"/>

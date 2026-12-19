@@ -52,6 +52,8 @@ React and Vite render JSX. Tailwind CSS and custom styles provide responsive lay
 
 ## Browser checks
 
+Run `node perf-check.mjs` with the dev server running to measure animation frames in Edge. It checks that the diagram pauses behind a dialog and offscreen, then resumes on return.
+
 With Vite running on port 5173 and Microsoft Edge installed, run `node test.mjs`. Playwright exercises operations and captures desktop.png and mobile.png locally. Set URL to override the server address or BROWSER to choose another installed Chromium channel such as chrome.
 
 ## Deploy to Vercel
